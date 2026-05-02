@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m uvicorn --version)",
+      "Bash(python3 -c \"import uvicorn; print\\(uvicorn.__version__\\)\")",
+      "Read(//c/Users/SuhasKumar/AppData/Local/Programs//**)",
+      "Bash(conda info *)",
+      "Bash(pyenv versions *)",
+      "Bash(mysql -u root -pdemandiq demandiq -e \"SHOW TABLES;\")",
+      "Bash(curl -s http://127.0.0.1:8000/)",
+      "Bash(cmd.exe /c \"taskkill /F /IM python.exe /T\")",
+      "Bash(cmd.exe /c \"taskkill /F /IM python3.exe /T\")",
+      "Bash(cmd.exe /c \"taskkill /F /IM python3.14.exe /T\")",
+      "Bash(netstat -ano)",
+      "Bash(cmd.exe /c \"tasklist /FI \\\\\"PID eq 39572\\\\\" /FO TABLE\")",
+      "Bash(cmd.exe /c \"wmic process where processid=39572 get Name,ProcessId,CommandLine 2>&1\")",
+      "Bash(cmd.exe /c \"wmic process where processid=33976 get Name,ProcessId,CommandLine 2>&1\")"
+    ]
+  }
+}

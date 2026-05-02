@@ -1,0 +1,9 @@
+/* Theme tokens and custom utilities can be defined here */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #64748b;
+  --primary: #4338ca;
+  --primary-soft: #eef2ff;
+}

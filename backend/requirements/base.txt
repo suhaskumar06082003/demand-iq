@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+passlib[bcrypt]
+python-jose[cryptography]
+python-dotenv
+pydantic-settings
+python-multipart
+anthropic
+openai
+google-genai
+httpx
+beautifulsoup4
+lxml

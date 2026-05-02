@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: demandiq_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: demandiq
+      MYSQL_USER: demandiq
+      MYSQL_PASSWORD: changeme
+    ports:
+      - '3307:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: demandiq_backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - '8000:8000'
+    env_file:
+      - backend/.env.example
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_DB=demandiq
+      - MYSQL_USER=demandiq
+      - MYSQL_PASSWORD=changeme
+    volumes:
+      - ./backend/app:/app/app
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: demandiq_frontend
+    ports:
+      - '5173:80'
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+
+volumes:
+  mysql_data:
